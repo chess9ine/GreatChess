@@ -1,0 +1,24 @@
+# Python & virtual environment
+.venv/
+__pycache__/
+*.py[cod]
+
+# IDE state
+.idea/
+.vscode/
+
+# PyInstaller build outputs
+build/
+dist/
+
+# Buildozer / Android build outputs
+.buildozer/
+bin/
+android_libs/
+
+# Downloaded Stockfish binaries & packaged archives (fetched automatically in CI)
+assets/stockfish/
+*.tar.gz
+*.zip
+*.apk
+*.aab
