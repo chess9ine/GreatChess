@@ -102,6 +102,20 @@ jobs:
           python -m pip install --upgrade pip
           python -m pip install buildozer cython pillow
 
+      - name: Work around Buildozer pre-release build-tools bug (#2067)
+        run: |
+          python - <<'PY'
+          import pathlib, re
+          import buildozer.targets.android as mod
+          path = pathlib.Path(mod.__file__)
+          src = path.read_text(encoding="utf-8")
+          pat = r"^([ \t]*)(build_tools_versions\.append\(parse\(version\)\))"
+          patched, n = re.subn(pat, r"\1if not parse(version).is_prerelease:\n\1    \2", src, flags=re.M)
+          assert n == 1, f"Expected 1 match in {path}, got {n}"
+          path.write_text(patched, encoding="utf-8")
+          print(f"Patched {path}")
+          PY
+
       - name: Generate icon assets
         run: python tools/generate_icon.py
 
