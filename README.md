@@ -8,5 +8,4 @@ A chess app for Windows. macOS, and Linux.
 Features a few bots, as well as being bundled with a Stockfish binary and having the option to import your own bot.
 
  TO-DO:
- ~Make the pictures a higher resolution, and add more pictures.
  ~Port to iOS, Android, and maybe Nintendo Switch.
