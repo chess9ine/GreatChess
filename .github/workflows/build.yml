@@ -81,7 +81,7 @@ jobs:
           if-no-files-found: error
 
   android:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
 
@@ -94,8 +94,8 @@ jobs:
           sudo apt-get update
           sudo apt-get install -y --no-install-recommends \
             build-essential git zip unzip openjdk-17-jdk autoconf automake \
-            libtool pkg-config zlib1g-dev libncurses-dev libtinfo6 cmake \
-            libffi-dev libssl-dev
+            libtool libtool-bin libltdl-dev pkg-config zlib1g-dev \
+            libncurses-dev libtinfo6 cmake libffi-dev libssl-dev
 
       - name: Install Python build tools
         run: |
